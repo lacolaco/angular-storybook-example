@@ -5,7 +5,7 @@
 button {
   width: 100%;
   min-height: 40px;
-  padding: 0 16px;
+  padding: var(--button-padding, 0 16px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
