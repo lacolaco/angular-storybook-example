@@ -5,6 +5,8 @@ import addonDocs from '@storybook/addon-docs';
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   parameters: {
+    // Fail the test run on accessibility violations instead of only listing them in the UI
+    a11y: { test: 'error' },
     controls: {
       matchers: {
        color: /(background|color)$/i,
