@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tote",
+    "name": "Canvas tote bag",
+    "price": 24,
+    "imageUrl": "products/tote.svg",
+    "quantity": 1,
+    "stock": 8
+  },
+  {
+    "id": "mug",
+    "name": "Enamel mug",
+    "price": 18,
+    "imageUrl": "products/mug.svg",
+    "quantity": 3,
+    "stock": 3
+  },
+  {
+    "id": "apron",
+    "name": "Linen apron",
+    "price": 42,
+    "imageUrl": "products/apron.svg",
+    "quantity": 1,
+    "stock": 5
+  }
+]

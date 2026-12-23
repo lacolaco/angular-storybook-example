@@ -1,0 +1,49 @@
+<main>
+  <h1>Your cart</h1>
+  @if (cart.isLoading()) {
+    <div class="message" role="status">
+      <p>Loading your cart…</p>
+    </div>
+  } @else if (cart.status() === 'error') {
+    <div class="message error" role="alert">
+      <p>We couldn’t load your cart.</p>
+      <app-button label="Try again" (pressed)="cart.reload()" />
+    </div>
+  } @else if (cart.hasValue()) {
+    @if (cart.value().length === 0) {
+      <div class="message">
+        <p>Your cart is empty.</p>
+      </div>
+    } @else {
+      <div class="cart">
+        <ul class="items">
+          @for (item of cart.value(); track item.id) {
+            <li>
+              <app-product-card [name]="item.name" [price]="item.price" [imageUrl]="item.imageUrl">
+                <app-quantity
+                  [value]="item.quantity"
+                  [max]="item.stock"
+                  [label]="'Quantity of ' + item.name"
+                  (valueChange)="updateQuantity(item.id, $event)"
+                />
+                <app-button
+                  class="remove"
+                  label="Remove"
+                  [accessibleName]="'Remove ' + item.name"
+                  (pressed)="removeItem(item.id)"
+                />
+              </app-product-card>
+            </li>
+          }
+        </ul>
+        <section class="summary" aria-label="Order summary">
+          <p class="total">
+            <span>Total</span>
+            <span>{{ total() | currency: 'USD' }}</span>
+          </p>
+          <app-button label="Check out" variant="primary" />
+        </section>
+      </div>
+    }
+  }
+</main>
