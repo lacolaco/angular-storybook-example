@@ -33,7 +33,7 @@ const items: CartItem[] = [
 
 const meta = preview.meta({
   component: Cart,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'vrt'],
   // Stories on one Docs page share their MSW handlers. An iframe per story keeps them apart.
   parameters: { docs: { story: { inline: false, height: '720px' } } },
 });
@@ -41,6 +41,10 @@ const meta = preview.meta({
 export const Filled = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get('/api/cart.json', () => HttpResponse.json(items)));
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await canvas.findByRole('heading', { name: 'Canvas tote bag' });
+    await Promise.all(Array.from(canvasElement.querySelectorAll('img'), (img) => img.decode()));
   },
 });
 
@@ -59,11 +63,17 @@ export const Empty = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get('/api/cart.json', () => HttpResponse.json([])));
   },
+  play: async ({ canvas }) => {
+    await canvas.findByText('Your cart is empty.');
+  },
 });
 
 export const LoadFailed = meta.story({
   beforeEach({ msw }) {
     msw.use(http.get('/api/cart.json', () => new HttpResponse(null, { status: 500 })));
+  },
+  play: async ({ canvas }) => {
+    await canvas.findByRole('alert');
   },
 });
 

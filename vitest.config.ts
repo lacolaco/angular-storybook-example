@@ -30,6 +30,32 @@ export default defineConfig({
           },
         },
       },
+      // Skip VRT in Storybook's test panel (VITEST_STORYBOOK is set by @storybook/addon-vitest)
+      ...(process.env['VITEST_STORYBOOK']
+        ? []
+        : [
+            {
+              extends: true,
+              plugins: [
+                storybookAngularVitest({ styles: ['src/styles.css'] }),
+                storybookTest({
+                  configDir: path.join(import.meta.dirname, '.storybook'),
+                  tags: { include: ['vrt'], skip: ['test-fn'] },
+                }),
+              ],
+              test: {
+                name: 'vrt',
+                api: { allowWrite: true },
+                setupFiles: ['.storybook/vrt.setup.ts'],
+                browser: {
+                  enabled: true,
+                  headless: true,
+                  provider: playwright({}),
+                  instances: [{ browser: 'chromium' }],
+                },
+              },
+            },
+          ]),
     ],
   },
 });

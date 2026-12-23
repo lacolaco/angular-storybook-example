@@ -5,7 +5,7 @@ import { Button } from './button';
 
 const meta = preview.meta({
   component: Button,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'vrt'],
   args: {
     label: 'Check out',
     pressed: fn(),
